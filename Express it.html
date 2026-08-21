@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Confession Collection</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            #f3dce9,
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 10%,
+            #dcdaf5,
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #faf8fc,
+            #eeeaf7
+        );
+
+    color: #342c3d;
+
+}
+
+
+/* ==============================
+   HEADER
+============================== */
+
+header {
+
+    text-align: center;
+
+    padding: 55px 20px 35px;
+
+}
+
+.logo {
+
+    width: 75px;
+    height: 75px;
+
+    margin: auto;
+    margin-bottom: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b995c9,
+            #7567a5
+        );
+
+    color: white;
+
+    font-size: 34px;
+
+    box-shadow:
+        0 15px 35px
+        rgba(100, 70, 130, .2);
+
+}
+
+header h1 {
+
+    font-size: 38px;
+
+    margin-bottom: 8px;
+
+}
+
+header p {
+
+    color: #817688;
+
+    font-size: 15px;
+
+}
+
+
+/* ==============================
+   MAIN
+============================== */
+
+.container {
+
+    width: 92%;
+
+    max-width: 1000px;
+
+    margin: auto;
+
+}
+
+
+/* ==============================
+   COLLECTION CARD
+============================== */
+
+.form-card {
+
+    background:
+        rgba(255,255,255,.78);
+
+    backdrop-filter:
+        blur(18px);
+
+    border:
+        1px solid
+        rgba(255,255,255,.85);
+
+    border-radius: 26px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 20px 50px
+        rgba(70,50,90,.10);
+
+    margin-bottom: 25px;
+
+}
+
+.form-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+}
+
+.form-title span {
+
+    font-size: 25px;
+
+}
+
+.form-title h2 {
+
+    font-size: 21px;
+
+}
+
+
+/* ==============================
+   PRIVACY NOTICE
+============================== */
+
+.notice {
+
+    background: #f5eef8;
+
+    border-left:
+        4px solid #9678ae;
+
+    padding: 13px 15px;
+
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+
+    color: #66586d;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==============================
+   LABEL
+============================== */
+
+label {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    margin-bottom: 7px;
+
+    color: #594d61;
+
+}
+
+
+/* ==============================
+   INPUTS
+============================== */
+
+.input,
+textarea,
+select {
+
+    width: 100%;
+
+    border: none;
+
+    outline: none;
+
+    background: #f6f1f8;
+
+    color: #342c3d;
+
+    border-radius: 13px;
+
+    padding: 14px 15px;
+
+    font-size: 14px;
+
+}
+
+.input {
+
+    margin-bottom: 18px;
+
+}
+
+textarea {
+
+    height: 145px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+
+    margin-bottom: 18px;
+
+}
+
+.input:focus,
+textarea:focus,
+select:focus {
+
+    box-shadow:
+        0 0 0 2px #c7add4;
+
+}
+
+
+/* ==============================
+   TWO COLUMNS
+============================== */
+
+.form-row {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 15px;
+
+    margin-bottom: 18px;
+
+}
+
+
+/* ==============================
+   MOOD
+============================== */
+
+.mood-container {
+
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+
+}
+
+.mood {
+
+    flex: 1;
+
+    min-width: 65px;
+
+}
+
+.mood input {
+
+    display: none;
+
+}
+
+.mood label {
+
+    text-align: center;
+
+    padding: 10px 7px;
+
+    background: #f3edf6;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+.mood input:checked + label {
+
+    background: #9c7ab3;
+
+    color: white;
+
+    transform: translateY(-2px);
+
+}
+
+
+/* ==============================
+   SUBMIT
+============================== */
+
+.submit-btn {
+
+    width: 100%;
+
+    border: none;
+
+    padding: 15px;
+
+    margin-top: 20px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #9d7ab5,
+            #7567a5
+        );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: .2s;
+
+}
+
+.submit-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(110,80,150,.25);
+
+}
+
+
+/* ==============================
+   DATA SECTION
+============================== */
+
+.data-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+}
+
+.data-header h2 {
+
+    font-size: 21px;
+
+}
+
+.export-btn {
+
+    border: none;
+
+    padding: 10px 14px;
+
+    border-radius: 11px;
+
+    background: #e8deed;
+
+    color: #624d6c;
+
+    cursor: pointer;
+
+}
+
+.export-btn:hover {
+
+    background: #dcd0e3;
+
+}
+
+
+/* ==============================
+   SEARCH
+============================== */
+
+.search {
+
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 13px;
+
+    background:
+        rgba(255,255,255,.75);
+
+    margin-bottom: 18px;
+
+}
+
+
+/* ==============================
+   STATISTICS
+============================== */
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+}
+
+.stat {
+
+    background:
+        rgba(255,255,255,.65);
+
+    padding: 17px;
+
+    border-radius: 16px;
+
+    text-align: center;
+
+}
+
+.stat-number {
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    color: #7b6392;
+
+}
+
+.stat-label {
+
+    font-size: 11px;
+
+    color: #8b808f;
+
+}
+
+
+/* ==============================
+   DATA CARDS
+============================== */
+
+.data-list {
+
+    display: grid;
+
+    gap: 15px;
+
+}
+
+.data-card {
+
+    background:
+        rgba(255,255,255,.78);
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(60,45,80,.07);
+
+    animation:
+        fadeIn .35s ease;
+
+}
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* ==============================
+   USER
+============================== */
+
+.user-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+
+}
+
+.avatar {
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b38bc5,
+            #7869a7
+        );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-weight: bold;
+
+}
+
+.nickname {
+
+    font-weight: bold;
+
+    font-size: 14px;
+
+}
+
+.date {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #9a909f;
+
+    margin-top: 3px;
+
+}
+
+
+/* ==============================
+   TAG
+============================== */
+
+.tag {
+
+    display: inline-block;
+
+    background: #eee5f4;
+
+    color: #76538f;
+
+    padding: 5px 9px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* ==============================
+   CONFESSION
+============================== */
+
+.confession {
+
+    line-height: 1.7;
+
+    color: #554b5c;
+
+    font-size: 14px;
+
+    margin-bottom: 12px;
+
+}
+
+
+/* ==============================
+   DELETE
+============================== */
+
+.card-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-top:
+        1px solid #eee7ef;
+
+    padding-top: 12px;
+
+}
+
+.mood-result {
+
+    font-size: 13px;
+
+}
+
+.delete-btn {
+
+    border: none;
+
+    background: none;
+
+    color: #a18f9f;
+
+    cursor: pointer;
+
+}
+
+.delete-btn:hover {
+
+    color: #d05f7f;
+
+}
+
+
+/* ==============================
+   EMPTY
+============================== */
+
+.empty {
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    color: #948997;
+
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+
+    text-align: center;
+
+    padding: 35px 20px;
+
+    color: #978d9d;
+
+    font-size: 12px;
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media(max-width:700px) {
+
+    header h1 {
+
+        font-size: 31px;
+
+    }
+
+    .form-card {
+
+        padding: 21px;
+
+    }
+
+    .form-row {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .stats {
+
+        grid-template-columns:
+            1fr 1fr 1fr;
+
+    }
+
+    .data-header {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =================================
+     HEADER
+================================= -->
+
+<header>
+
+    <div class="logo">
+        💭
+    </div>
+
+    <h1>
+        Confession Collection
+    </h1>
+
+    <p>
+        Share your thoughts and experiences.
+    </p>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- =================================
+     FORM
+================================= -->
+
+<section class="form-card">
+
+    <div class="form-title">
+
+        <span>📝</span>
+
+        <h2>
+            Submit Your Confession
+        </h2>
+
+    </div>
+
+
+    <div class="notice">
+
+        🔒 <strong>Privacy Notice:</strong>
+        Please use a nickname instead of your full name.
+        Do not include passwords, addresses, phone numbers,
+        or other private information.
+
+    </div>
+
+
+    <!-- NICKNAME -->
+
+    <label for="nickname">
+        👤 Nickname
+    </label>
+
+    <input
+        type="text"
+        id="nickname"
+        class="input"
+        maxlength="30"
+        placeholder="Enter your nickname"
+    >
+
+
+    <!-- CONFESSION -->
+
+    <label for="confession">
+        💭 Your Confession
+    </label>
+
+    <textarea
+        id="confession"
+        maxlength="1000"
+        placeholder="Write your confession, thoughts, or experience here..."
+    ></textarea>
+
+
+    <!-- CATEGORY + MOOD -->
+
+    <div class="form-row">
+
+
+        <div>
+
+            <label for="category">
+                🏷️ Category
+            </label>
+
+            <select id="category">
+
+                <option value="Personal">
+                    Personal
+                </option>
+
+                <option value="School">
+                    School
+                </option>
+
+                <option value="Friendship">
+                    Friendship
+                </option>
+
+                <option value="Family">
+                    Family
+                </option>
+
+                <option value="Love">
+                    Love
+                </option>
+
+                <option value="Life">
+                    Life
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div>
+
+            <label>
+                🌈 How do you feel?
+            </label>
+
+            <div class="mood-container">
+
+                <div class="mood">
+
+                    <input
+                        type="radio"
+                        name="mood"
+                        id="happy"
+                        value="😊"
+                        checked
+                    >
+
+                    <label for="happy">
+                        😊
+                    </label>
+
+                </div>
+
+
+                <div class="mood">
+
+                    <input
+                        type="radio"
+                        name="mood"
+                        id="okay"
+                        value="😐"
+                    >
+
+                    <label for="okay">
+                        😐
+                    </label>
+
+                </div>
+
+
+                <div class="mood">
+
+                    <input
+                        type="radio"
+                        name="mood"
+                        id="sad"
+                        value="😔"
+                    >
+
+                    <label for="sad">
+                        😔
+                    </label>
+
+                </div>
+
+
+                <div class="mood">
+
+                    <input
+                        type="radio"
+                        name="mood"
+                        id="confused"
+                        value="😕"
+                    >
+
+                    <label for="confused">
+                        😕
+                    </label>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUBMIT -->
+
+    <button
+        class="submit-btn"
+        onclick="submitConfession()"
+    >
+
+        ✨ Submit Confession
+
+    </button>
+
+</section>
+
+
+<!-- =================================
+     COLLECTED DATA
+================================= -->
+
+<section class="form-card">
+
+
+    <div class="data-header">
+
+        <h2>
+            📊 Collected Responses
+        </h2>
+
+        <button
+            class="export-btn"
+            onclick="exportCSV()"
+        >
+
+            📥 Export CSV
+
+        </button>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <div
+                class="stat-number"
+                id="totalCount"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Responses
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div
+                class="stat-number"
+                id="categoryCount"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Categories
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div
+                class="stat-number"
+                id="nicknameCount"
+            >
+                0
+            </div>
+
+            <div class="stat-label">
+                Nicknames
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="🔎 Search collected responses..."
+        oninput="searchData()"
+    >
+
+
+    <!-- DATA -->
+
+    <div
+        class="data-list"
+        id="dataList"
+    ></div>
+
+
+</section>
+
+</main>
+
+
+<footer>
+
+    Confession Collection • Data should be handled responsibly.
+
+</footer>
+
+
+<script>
+
+
+/* =====================================
+   DATA STORAGE
+===================================== */
+
+let responses =
+    JSON.parse(
+        localStorage.getItem(
+            "confessionResearchData"
+        )
+    ) || [];
+
+
+/* =====================================
+   SUBMIT
+===================================== */
+
+function submitConfession() {
+
+
+    const nickname =
+        document
+            .getElementById("nickname")
+            .value
+            .trim();
+
+
+    const confession =
+        document
+            .getElementById("confession")
+            .value
+            .trim();
+
+
+    const category =
+        document
+            .getElementById("category")
+            .value;
+
+
+    const mood =
+        document
+            .querySelector(
+                'input[name="mood"]:checked'
+            )
+            .value;
+
+
+    /* NICKNAME REQUIRED */
+
+    if (!nickname) {
+
+        alert(
+            "Please enter a nickname."
+        );
+
+        document
+            .getElementById("nickname")
+            .focus();
+
+        return;
+
+    }
+
+
+    /* CONFESSION REQUIRED */
+
+    if (!confession) {
+
+        alert(
+            "Please enter your confession."
+        );
+
+        document
+            .getElementById("confession")
+            .focus();
+
+        return;
+
+    }
+
+
+    /* CREATE RECORD */
+
+    const record = {
+
+        id: Date.now(),
+
+        nickname: nickname,
+
+        confession: confession,
+
+        category: category,
+
+        mood: mood,
+
+        date:
+            new Date()
+                .toLocaleString()
+
+    };
+
+
+    responses.unshift(record);
+
+
+    /* SAVE */
+
+    localStorage.setItem(
+
+        "confessionResearchData",
+
+        JSON.stringify(responses)
+
+    );
+
+
+    /* CLEAR */
+
+    document
+        .getElementById("nickname")
+        .value = "";
+
+
+    document
+        .getElementById("confession")
+        .value = "";
+
+
+    /* UPDATE */
+
+    renderData();
+
+
+    alert(
+        "Your confession has been submitted!"
+    );
+
+}
+
+
+/* =====================================
+   DISPLAY DATA
+===================================== */
+
+function renderData(list = responses) {
+
+
+    const container =
+        document
+            .getElementById("dataList");
+
+
+    container.innerHTML = "";
+
+
+    updateStatistics();
+
+
+    if (list.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                <div style="font-size:45px">
+                    📭
+                </div>
+
+                <p>
+                    No responses collected yet.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    list.forEach(record => {
+
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "data-card";
+
+
+        const initial =
+            record.nickname
+                .charAt(0)
+                .toUpperCase();
+
+
+        card.innerHTML = `
+
+            <div class="user-info">
+
+                <div class="avatar">
+
+                    ${escapeHTML(initial)}
+
+                </div>
+
+
+                <div>
+
+                    <div class="nickname">
+
+                        ${escapeHTML(
+                            record.nickname
+                        )}
+
+                    </div>
+
+                    <span class="date">
+
+                        ${escapeHTML(
+                            record.date
+                        )}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <span class="tag">
+
+                ${escapeHTML(
+                    record.category
+                )}
+
+            </span>
+
+
+            <p class="confession">
+
+                ${escapeHTML(
+                    record.confession
+                )}
+
+            </p>
+
+
+            <div class="card-footer">
+
+                <span class="mood-result">
+
+                    Mood:
+                    ${escapeHTML(record.mood)}
+
+                </span>
+
+
+                <button
+                    class="delete-btn"
+                    onclick="deleteRecord(${record.id})"
+                >
+
+                    🗑 Delete
+
+                </button>
+
+            </div>
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+function updateStatistics() {
+
+
+    document
+        .getElementById("totalCount")
+        .textContent =
+            responses.length;
+
+
+    const categories =
+        new Set(
+            responses.map(
+                item => item.category
+            )
+        );
+
+
+    document
+        .getElementById("categoryCount")
+        .textContent =
+            categories.size;
+
+
+    const nicknames =
+        new Set(
+            responses.map(
+                item => item.nickname
+            )
+        );
+
+
+    document
+        .getElementById("nicknameCount")
+        .textContent =
+            nicknames.size;
+
+}
+
+
+/* =====================================
+   SEARCH
+===================================== */
+
+function searchData() {
+
+
+    const query =
+        document
+            .getElementById("search")
+            .value
+            .toLowerCase()
+            .trim();
+
+
+    const filtered =
+        responses.filter(record =>
+
+            record.nickname
+                .toLowerCase()
+                .includes(query)
+
+            ||
+
+            record.confession
+                .toLowerCase()
+                .includes(query)
+
+            ||
+
+            record.category
+                .toLowerCase()
+                .includes(query)
+
+        );
+
+
+    renderData(filtered);
+
+}
+
+
+/* =====================================
+   DELETE
+===================================== */
+
+function deleteRecord(id) {
+
+
+    const confirmDelete =
+        confirm(
+            "Delete this collected response?"
+        );
+
+
+    if (!confirmDelete) return;
+
+
+    responses =
+        responses.filter(
+            record =>
+                record.id !== id
+        );
+
+
+    localStorage.setItem(
+
+        "confessionResearchData",
+
+        JSON.stringify(responses)
+
+    );
+
+
+    renderData();
+
+}
+
+
+/* =====================================
+   EXPORT CSV
+===================================== */
+
+function exportCSV() {
+
+
+    if (responses.length === 0) {
+
+        alert(
+            "There is no data to export."
+        );
+
+        return;
+
+    }
+
+
+    let csv =
+        "Nickname,Confession,Category,Mood,Date\n";
+
+
+    responses.forEach(record => {
+
+
+        const row = [
+
+            record.nickname,
+
+            record.confession,
+
+            record.category,
+
+            record.mood,
+
+            record.date
+
+        ];
+
+
+        csv +=
+            row
+                .map(value =>
+                    `"${String(value)
+                        .replace(/"/g, '""')}"`
+                )
+                .join(",")
+            + "\n";
+
+    });
+
+
+    const blob =
+        new Blob(
+            [csv],
+            {
+                type:
+                    "text/csv;charset=utf-8;"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
+
+    link.href = url;
+
+    link.download =
+        "confession-research-data.csv";
+
+
+    link.click();
+
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+/* =====================================
+   SECURITY
+===================================== */
+
+function escapeHTML(text) {
+
+
+    const div =
+        document.createElement("div");
+
+
+    div.textContent = text;
+
+
+    return div.innerHTML;
+
+}
+
+
+/* =====================================
+   START
+===================================== */
+
+renderData();
+
+</script>
+
+</body>
+</html>
